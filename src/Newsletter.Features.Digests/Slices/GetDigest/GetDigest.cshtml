@@ -25,18 +25,15 @@ else
         {
             <p class="overview">@Model.Digest.Overview</p>
         }
-        @foreach (var group in Model.Digest.Items.GroupBy(item => item.SourceName))
-        {
-            <section>
-                <h2>@group.Key</h2>
-                @foreach (var item in group)
-                {
-                    <div class="card">
-                        <h3><a href="@item.Url" rel="noreferrer" target="_blank">@item.Title</a></h3>
-                        <p>@item.Summary</p>
-                    </div>
-                }
-            </section>
-        }
+        <ol class="stories">
+            @foreach (var item in Model.Digest.Items)
+            {
+                <li class="card">
+                    <h3><a href="@item.Url" rel="noreferrer" target="_blank">@item.Title</a></h3>
+                    <p class="meta">@item.SourceName</p>
+                    <p>@item.Summary</p>
+                </li>
+            }
+        </ol>
     </article>
 }

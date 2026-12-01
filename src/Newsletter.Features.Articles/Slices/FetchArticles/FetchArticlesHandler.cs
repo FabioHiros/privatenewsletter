@@ -16,13 +16,15 @@ internal sealed class FetchArticlesHandler(ISender sender, SourceIngestor ingest
         }
 
         var added = 0;
+        var skipped = 0;
         var failures = new List<string>();
         foreach (var source in sources.Value)
         {
             var ingested = await ingestor.IngestAsync(source, cancellationToken);
             if (ingested.IsSuccess)
             {
-                added += ingested.Value;
+                added += ingested.Value.Added;
+                skipped += ingested.Value.PromotionsSkipped;
             }
             else
             {
@@ -30,6 +32,6 @@ internal sealed class FetchArticlesHandler(ISender sender, SourceIngestor ingest
             }
         }
 
-        return new FetchArticlesReportDto(sources.Value.Count, added, failures);
+        return new FetchArticlesReportDto(sources.Value.Count, added, skipped, failures);
     }
 }

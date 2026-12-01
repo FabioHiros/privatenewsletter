@@ -3,6 +3,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using Newsletter.Features.Articles.Content;
 using Newsletter.Features.Articles.Feeds;
+using Newsletter.Features.Articles.Filtering;
 using Newsletter.Features.Articles.Slices.FetchArticles;
 using Newsletter.Kernel.Modules;
 
@@ -14,6 +15,9 @@ public sealed class ArticlesFeature : IFeatureModule
     {
         services.AddOptions<ArticlesOptions>().BindConfiguration(ArticlesOptions.SectionName);
         services.AddScoped<SourceIngestor>();
+        services.AddOptions<PromotionFilterOptions>().BindConfiguration(PromotionFilterOptions.SectionName).ValidateOnStart();
+        services.AddSingleton<IValidateOptions<PromotionFilterOptions>, PromotionFilterOptionsValidator>();
+        services.AddSingleton<PromotionFilter>();
 
         services.AddHttpClient<IFeedReader, SyndicationFeedReader>(ConfigureClient).AddStandardResilienceHandler();
         services.AddHttpClient<IArticleContentExtractor, HtmlArticleContentExtractor>(ConfigureClient).AddStandardResilienceHandler();

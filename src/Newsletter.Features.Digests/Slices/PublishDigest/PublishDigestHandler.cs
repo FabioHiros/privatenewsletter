@@ -5,6 +5,7 @@ using Newsletter.Ai.Abstractions;
 using Newsletter.Features.Digests.Contracts;
 using Newsletter.Features.Digests.Domain;
 using Newsletter.Features.Digests.Prompts;
+using Newsletter.Features.Digests.Selection;
 using Newsletter.Features.Digests.Storage;
 using Newsletter.Features.Summaries.Contracts;
 using Newsletter.Kernel.Editorial;
@@ -20,6 +21,7 @@ internal sealed partial class PublishDigestHandler(
     IRepository<Digest> digests,
     [FromKeyedServices(AiPurposes.Summaries)] IAiProvider ai,
     OverviewPromptFactory prompts,
+    StoryEditor editor,
     IEventCollector events,
     IOptions<DigestsOptions> options,
     IOptions<EditorialOptions> editorial,
@@ -33,7 +35,7 @@ internal sealed partial class PublishDigestHandler(
         var previous = await digests.FirstOrDefaultAsync(new LatestDigests(1), cancellationToken);
         var since = previous?.CreatedAt ?? now.AddHours(-options.Value.FirstDigestLookbackHours);
 
-        var summaries = await sender.SendAsync(new ListSummariesQuery(since, options.Value.MaxItems), cancellationToken);
+        var summaries = await sender.SendAsync(new ListSummariesQuery(since, options.Value.CandidateLimit), cancellationToken);
         if (summaries.IsFailure)
         {
             return summaries.Error;
@@ -44,11 +46,12 @@ internal sealed partial class PublishDigestHandler(
             return DigestErrors.NothingNew(since);
         }
 
+        var stories = await editor.PickAsync(summaries.Value, cancellationToken);
         var builder = new DigestBuilder(now, TimeZoneInfo.FindSystemTimeZoneById(editorial.Value.TimeZone))
             .CoveringFrom(since)
-            .AddSummaries(summaries.Value);
+            .AddSummaries(stories);
 
-        var overview = await ai.CompleteAsync(prompts.Create(summaries.Value), cancellationToken);
+        var overview = await ai.CompleteAsync(prompts.Create(stories), cancellationToken);
         if (overview.IsSuccess)
         {
             builder.WithOverview(overview.Value.Text, overview.Value.Provider);

@@ -77,7 +77,7 @@ public sealed class FeedDiscovererTests : IDisposable
 
     private void Readable(string feedUrl) =>
         _reader.ReadAsync(feedUrl, Arg.Any<CancellationToken>())
-            .Returns(Task.FromResult<Result<IReadOnlyList<FeedItem>>>(new List<FeedItem> { new("Story", "https://site.test/story", "Text", null) }));
+            .Returns(Task.FromResult<Result<IReadOnlyList<FeedItem>>>(new List<FeedItem> { new("Story", "https://site.test/story", "Text", null, []) }));
 
     private sealed class PageHandler(Func<string> page) : HttpMessageHandler
     {

@@ -64,5 +64,5 @@ public sealed class EditionFlowTests : IAsyncLifetime
     }
 
     private static FeedItem Item(string title, string summary) =>
-        new(title, $"https://example.com/{Uri.EscapeDataString(title)}", summary, FeatureTestHost.Start.AddHours(-1));
+        new(title, $"https://example.com/{Uri.EscapeDataString(title)}", summary, FeatureTestHost.Start.AddHours(-1), []);
 }

@@ -28,10 +28,7 @@ internal sealed class DigestBuilder(DateTimeOffset now, TimeZoneInfo timeZone)
 
     public DigestBuilder AddSummaries(IEnumerable<SummaryDto> summaries)
     {
-        _items.AddRange(summaries
-            .OrderBy(summary => summary.SourceName, StringComparer.OrdinalIgnoreCase)
-            .ThenByDescending(summary => summary.PublishedAt)
-            .Select(summary => new DigestItem(summary.SourceName, summary.Title, summary.Url, summary.Text, summary.PublishedAt)));
+        _items.AddRange(summaries.Select(summary => new DigestItem(summary.SourceName, summary.Title, summary.Url, summary.Text, summary.PublishedAt)));
         return this;
     }
 

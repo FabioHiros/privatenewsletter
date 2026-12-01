@@ -17,14 +17,14 @@ public sealed class DigestBuilderTests
     }
 
     [Fact]
-    public void Items_are_grouped_by_source_with_the_newest_first()
+    public void Items_keep_the_order_the_editor_chose()
     {
         var result = new DigestBuilder(Now, TimeZoneInfo.Utc)
             .WithOverview("  Big day.  ", "fake")
             .AddSummaries([Summary("Zeta", "Old", -5), Summary("Alpha", "Only", -1), Summary("Zeta", "New", -2)])
             .Build();
 
-        Assert.Equal(["Only", "New", "Old"], result.Value.Items.Select(item => item.Title));
+        Assert.Equal(["Old", "Only", "New"], result.Value.Items.Select(item => item.Title));
         Assert.Equal("Big day.", result.Value.Overview);
     }
 

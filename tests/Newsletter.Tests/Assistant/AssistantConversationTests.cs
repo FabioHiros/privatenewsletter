@@ -99,5 +99,5 @@ public sealed class AssistantConversationTests : IAsyncLifetime
         string.Join('\n', chat.Messages.Where(message => message.Role == AiRole.Tool).Select(message => message.Text));
 
     private static FeedItem Item(string title) =>
-        new(title, $"https://example.com/{Uri.EscapeDataString(title)}", "The central bank kept rates unchanged.", FeatureTestHost.Start.AddHours(-1));
+        new(title, $"https://example.com/{Uri.EscapeDataString(title)}", "The central bank kept rates unchanged.", FeatureTestHost.Start.AddHours(-1), []);
 }

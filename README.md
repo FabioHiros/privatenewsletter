@@ -67,7 +67,8 @@ Everything lives in `src/Newsletter.Host/appsettings.json`; override it with use
 | `Ai` | Default profile (`Provider`), per-job overrides (`Purposes:Summaries`, `Purposes:Assistant`) and the profiles. A profile can inherit another with `BasedOn` (so the API key is set once) and set `ReasoningEffort` (`none` stops reasoning models from spending the output budget thinking). Reloads live |
 | `Sources:Defaults` | Feeds seeded on first run (manage them later on the **Sources** page) |
 | `Editions` | Schedule (`Times`, e.g. `09:00` and `19:00`, in the `Editorial:TimeZone`) |
-| `Articles`, `Summaries`, `Digests` | Limits: items per feed, words per summary, items per digest |
+| `Articles`, `Summaries` | Items per feed, words per summary; `Articles:PromotionFilter` skips deals and ads but keeps store sale events (Steam sales, Next Fest) |
+| `Digests` | `StoriesPerDigest` (10): an AI editor (`Ai:Purposes:Editor`) picks the most important stories, at most `MaxStoriesPerSource` from one site |
 | `Telegram` | Bot token and `MaxConcurrentMessages` (how many messages are answered at once) |
 | `Assistant` | Conversation memory (`HistoryTurns`, `HistoryHours`), tool rounds per question and reply length |
 

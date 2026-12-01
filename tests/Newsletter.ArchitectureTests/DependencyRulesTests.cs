@@ -39,7 +39,7 @@ public sealed class DependencyRulesTests
 
     [Fact]
     public void Namespace_matching_sees_real_cross_feature_contract_usage() =>
-        Types().That().ResideInNamespaceMatching(@"^Newsletter\.Features\.Articles\.Slices\.FetchArticles$")
+        Types().That().HaveFullName("Newsletter.Features.Articles.Slices.FetchArticles.FetchArticlesHandler")
             .Should().DependOnAny(Types().That().ResideInNamespaceMatching(@"^Newsletter\.Features\.Sources\.Contracts$"))
             .Because("this positive control proves the boundary rules above are not vacuously true")
             .Check(Solution.Architecture);

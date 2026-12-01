@@ -23,6 +23,10 @@ internal sealed class RunEditionHandler(ISender sender, IOptions<EditionsOptions
         }
 
         notes.AddRange(fetched.Value.Failures);
+        if (fetched.Value.PromotionsSkipped > 0)
+        {
+            notes.Add($"Skipped {fetched.Value.PromotionsSkipped} promotional posts.");
+        }
 
         var since = time.GetUtcNow().AddHours(-options.Value.SummarizeLookbackHours);
         var summarized = await sender.SendAsync(new SummarizePendingCommand(since), cancellationToken);

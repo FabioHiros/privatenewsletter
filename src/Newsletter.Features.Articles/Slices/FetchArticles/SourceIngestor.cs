@@ -2,6 +2,7 @@ using Microsoft.Extensions.Options;
 using Newsletter.Features.Articles.Content;
 using Newsletter.Features.Articles.Domain;
 using Newsletter.Features.Articles.Feeds;
+using Newsletter.Features.Articles.Filtering;
 using Newsletter.Features.Articles.Storage;
 using Newsletter.Features.Sources.Contracts;
 using Newsletter.Kernel.Persistence;
@@ -12,11 +13,12 @@ namespace Newsletter.Features.Articles.Slices.FetchArticles;
 internal sealed class SourceIngestor(
     IFeedReader feeds,
     IArticleContentExtractor extractor,
+    PromotionFilter promotions,
     IRepository<Article> articles,
     IOptions<ArticlesOptions> options,
     TimeProvider time)
 {
-    public async Task<Result<int>> IngestAsync(SourceDto source, CancellationToken cancellationToken)
+    public async Task<Result<IngestionCount>> IngestAsync(SourceDto source, CancellationToken cancellationToken)
     {
         var feed = await feeds.ReadAsync(source.FeedUrl, cancellationToken);
         if (feed.IsFailure)
@@ -26,11 +28,15 @@ internal sealed class SourceIngestor(
 
         var now = time.GetUtcNow();
         var oldest = now.AddHours(-options.Value.MaxAgeHours);
-        var candidates = feed.Value
+        var recent = feed.Value
             .Where(item => (item.PublishedAt ?? now) >= oldest)
             .DistinctBy(item => item.Url)
+            .ToList();
+        var candidates = recent
+            .Where(item => !promotions.IsPromotion(item))
             .Take(options.Value.MaxPerSource)
             .ToList();
+        var skipped = recent.Count(promotions.IsPromotion);
 
         var known = await articles.ListAsync(new ArticlesWithUrls(candidates.Select(item => item.Url).ToList()), cancellationToken);
         var knownUrls = known.Select(article => article.Url).ToHashSet(StringComparer.Ordinal);
@@ -43,7 +49,7 @@ internal sealed class SourceIngestor(
             added++;
         }
 
-        return added;
+        return new IngestionCount(added, skipped);
     }
 
     private async Task<string> ContentOf(FeedItem item, CancellationToken cancellationToken)

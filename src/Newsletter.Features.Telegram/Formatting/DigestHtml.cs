@@ -16,14 +16,13 @@ internal static class DigestHtml
             html.Append("\n\n<i>").Append(Encode(digest.Overview)).Append("</i>");
         }
 
-        foreach (var group in digest.Items.GroupBy(item => item.SourceName))
+        var number = 0;
+        foreach (var item in digest.Items)
         {
-            html.Append("\n\n<u>").Append(Encode(group.Key)).Append("</u>");
-            foreach (var item in group)
-            {
-                html.Append("\n\n• <a href=\"").Append(Encode(item.Url)).Append("\">").Append(Encode(item.Title)).Append("</a>\n")
-                    .Append(Encode(item.Summary));
-            }
+            number++;
+            html.Append("\n\n").Append(number).Append(". <a href=\"").Append(Encode(item.Url)).Append("\">").Append(Encode(item.Title)).Append("</a>")
+                .Append(" — <i>").Append(Encode(item.SourceName)).Append("</i>\n")
+                .Append(Encode(item.Summary));
         }
 
         return html.ToString();
