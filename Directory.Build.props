@@ -1,0 +1,30 @@
+<Project>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <DuneRoot>$(MSBuildThisFileDirectory)</DuneRoot>
+    <IsDuneAnalyzerProject Condition="'$(MSBuildProjectName)' == 'Newsletter.Analyzers'">true</IsDuneAnalyzerProject>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(IsDuneAnalyzerProject)' != 'true'">
+    <ProjectReference Include="$(DuneRoot)tools/Newsletter.Analyzers/Newsletter.Analyzers.csproj"
+                      OutputItemType="Analyzer"
+                      ReferenceOutputAssembly="false"
+                      PrivateAssets="all" />
+    <PackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" PrivateAssets="all" />
+    <AdditionalFiles Include="$(DuneRoot)BannedSymbols.txt" />
+    <AdditionalFiles Include="$(DuneRoot)BannedSymbols.Storage.txt" Condition="!$(MSBuildProjectName.StartsWith('Newsletter.Persistence'))" />
+    <InternalsVisibleTo Include="Newsletter.Tests" />
+    <InternalsVisibleTo Include="DynamicProxyGenAssembly2" />
+  </ItemGroup>
+
+</Project>

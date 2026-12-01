@@ -1,0 +1,15 @@
+@page "/sources/{id:guid}/delete"
+@model Newsletter.Features.Sources.Slices.DeleteSource.DeleteSourceModel
+@{
+    ViewData["Title"] = "Delete source";
+}
+
+<h1>Delete source</h1>
+<form method="post" class="stack">
+    <div asp-validation-summary="All" class="errors"></div>
+    <p>Delete <strong>@Model.Source?.Name</strong>? Articles already fetched from it stay in the archive.</p>
+    <div class="actions">
+        <button type="submit" class="danger">Delete</button>
+        <a href="/sources">Cancel</a>
+    </div>
+</form>

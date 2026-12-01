@@ -1,0 +1,26 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Newsletter.Ai/Newsletter.Ai.csproj" />
+    <Project Path="src/Newsletter.Features.Access/Newsletter.Features.Access.csproj" />
+    <Project Path="src/Newsletter.Features.Articles/Newsletter.Features.Articles.csproj" />
+    <Project Path="src/Newsletter.Features.Assistant/Newsletter.Features.Assistant.csproj" />
+    <Project Path="src/Newsletter.Features.Digests/Newsletter.Features.Digests.csproj" />
+    <Project Path="src/Newsletter.Features.Editions/Newsletter.Features.Editions.csproj" />
+    <Project Path="src/Newsletter.Features.Sources/Newsletter.Features.Sources.csproj" />
+    <Project Path="src/Newsletter.Features.Summaries/Newsletter.Features.Summaries.csproj" />
+    <Project Path="src/Newsletter.Features.Telegram/Newsletter.Features.Telegram.csproj" />
+    <Project Path="src/Newsletter.Host/Newsletter.Host.csproj" />
+    <Project Path="src/Newsletter.Kernel/Newsletter.Kernel.csproj" />
+    <Project Path="src/Newsletter.Persistence/Newsletter.Persistence.csproj" />
+    <Project Path="src/Newsletter.Persistence.Postgres/Newsletter.Persistence.Postgres.csproj" />
+    <Project Path="src/Newsletter.Persistence.Sqlite/Newsletter.Persistence.Sqlite.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Newsletter.Analyzers.Tests/Newsletter.Analyzers.Tests.csproj" />
+    <Project Path="tests/Newsletter.ArchitectureTests/Newsletter.ArchitectureTests.csproj" />
+    <Project Path="tests/Newsletter.Tests/Newsletter.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/Newsletter.Analyzers/Newsletter.Analyzers.csproj" />
+  </Folder>
+</Solution>

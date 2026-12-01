@@ -1,0 +1,15 @@
+@page "/subscribers/{id:guid}/delete"
+@model Newsletter.Features.Telegram.Slices.DeleteSubscriber.DeleteSubscriberModel
+@{
+    ViewData["Title"] = "Remove subscriber";
+}
+
+<h1>Remove subscriber</h1>
+<form method="post" class="stack">
+    <div asp-validation-summary="All" class="errors"></div>
+    <p>Stop sending digests to <strong>@Model.Name</strong>?</p>
+    <div class="actions">
+        <button type="submit" class="danger">Remove</button>
+        <a href="/subscribers">Cancel</a>
+    </div>
+</form>

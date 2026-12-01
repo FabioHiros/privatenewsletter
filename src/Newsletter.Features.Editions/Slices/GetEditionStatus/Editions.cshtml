@@ -1,0 +1,43 @@
+@page "/editions"
+@model Newsletter.Features.Editions.Slices.GetEditionStatus.EditionsModel
+@{
+    ViewData["Title"] = "Editions";
+    var status = Model.Status;
+}
+
+<header class="page-header">
+    <h1>Editions</h1>
+    <form method="post"><button type="submit" disabled="@(status?.State == EditionState.Running)">Run edition now</button></form>
+</header>
+
+@if (status is not null)
+{
+    <dl class="facts">
+        <dt>State</dt>
+        <dd>@status.State</dd>
+        <dt>Next scheduled run</dt>
+        <dd>@(status.NextScheduledAt?.ToString("u") ?? "Not scheduled")</dd>
+        <dt>Last finished</dt>
+        <dd>@(status.LastFinishedAt?.ToString("u") ?? "Never")</dd>
+    </dl>
+
+    @if (status.LastReport is { } report)
+    {
+        <h2>Last report</h2>
+        <p>@report.ArticlesAdded new articles · @report.Summarized summarized
+            @if (report.DigestId is { } digestId)
+            {
+                <text>· <a href="/digests/@digestId">open digest</a></text>
+            }
+        </p>
+        @if (report.Notes.Count > 0)
+        {
+            <ul class="notes">
+                @foreach (var note in report.Notes)
+                {
+                    <li>@note</li>
+                }
+            </ul>
+        }
+    }
+}

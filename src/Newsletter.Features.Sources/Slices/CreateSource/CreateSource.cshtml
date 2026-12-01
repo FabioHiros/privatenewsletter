@@ -1,0 +1,16 @@
+@page "/sources/new"
+@model Newsletter.Features.Sources.Slices.CreateSource.CreateSourceModel
+@{
+    ViewData["Title"] = "Add source";
+}
+
+<h1>Add source</h1>
+<form method="post" class="stack">
+    <div asp-validation-summary="All" class="errors"></div>
+    <label>Name <input asp-for="Form.Name" required /></label>
+    <label>RSS / Atom feed URL <input asp-for="Form.FeedUrl" type="url" required /></label>
+    <div class="actions">
+        <button type="submit">Add source</button>
+        <a href="/sources">Cancel</a>
+    </div>
+</form>

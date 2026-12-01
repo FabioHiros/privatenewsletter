@@ -1,0 +1,17 @@
+@page "/subscribers/new"
+@model Newsletter.Features.Telegram.Slices.CreateSubscriber.CreateSubscriberModel
+@{
+    ViewData["Title"] = "Add subscriber";
+}
+
+<h1>Add Telegram subscriber</h1>
+<p class="muted">Ask your friend to send <code>/start</code> to the bot. It replies with their chat id.</p>
+<form method="post" class="stack">
+    <div asp-validation-summary="All" class="errors"></div>
+    <label>Name <input asp-for="Form.Name" required /></label>
+    <label>Chat id <input asp-for="Form.ChatId" type="number" required /></label>
+    <div class="actions">
+        <button type="submit">Add subscriber</button>
+        <a href="/subscribers">Cancel</a>
+    </div>
+</form>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] · Newsletter</title>
+    <link rel="stylesheet" href="/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="site">
+        <a class="brand" href="/">Newsletter</a>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <nav>
+                <a href="/digests">Digest</a>
+                <a href="/articles">Articles</a>
+                <a href="/sources">Sources</a>
+                <a href="/subscribers">Telegram</a>
+                <a href="/editions">Editions</a>
+                <form method="post" action="/signout" class="inline"><button type="submit" class="link">Sign out</button></form>
+            </nav>
+        }
+    </header>
+    <main>
+        @if (TempData["Notice"] is string notice)
+        {
+            <p class="notice">@notice</p>
+        }
+        @RenderBody()
+    </main>
+</body>
+</html>

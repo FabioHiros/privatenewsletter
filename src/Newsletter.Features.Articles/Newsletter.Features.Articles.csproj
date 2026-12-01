@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <Import Project="$(DuneRoot)build/Dune.Feature.props" />
+
+  <ItemGroup>
+    <PackageReference Include="AngleSharp" />
+    <PackageReference Include="Microsoft.Extensions.Http.Resilience" />
+    <PackageReference Include="System.ServiceModel.Syndication" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Newsletter.Features.Sources/Newsletter.Features.Sources.csproj" />
+  </ItemGroup>
+
+</Project>

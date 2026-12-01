@@ -1,0 +1,17 @@
+@page "/sources/{id:guid}/edit"
+@model Newsletter.Features.Sources.Slices.UpdateSource.UpdateSourceModel
+@{
+    ViewData["Title"] = "Edit source";
+}
+
+<h1>Edit source</h1>
+<form method="post" class="stack">
+    <div asp-validation-summary="All" class="errors"></div>
+    <label>Name <input asp-for="Form.Name" required /></label>
+    <label>RSS / Atom feed URL <input asp-for="Form.FeedUrl" type="url" required /></label>
+    <label class="inline"><input asp-for="Form.IsEnabled" /> Fetch this source</label>
+    <div class="actions">
+        <button type="submit">Save</button>
+        <a href="/sources">Cancel</a>
+    </div>
+</form>

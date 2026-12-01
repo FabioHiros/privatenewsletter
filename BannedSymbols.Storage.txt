@@ -1,0 +1,4 @@
+T:Microsoft.EntityFrameworkCore.DbContext;Features talk to storage through IRepository<T> and specifications; only Newsletter.Persistence may touch DbContext
+T:Microsoft.EntityFrameworkCore.DbSet`1;Features talk to storage through IRepository<T> and specifications; only Newsletter.Persistence may touch DbContext
+T:Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions;Express queries as a Specification<T> and run them through IRepository<T>
+P:Microsoft.EntityFrameworkCore.EF.Functions;Provider-specific SQL functions tie a feature to one database; express the query with plain LINQ in a Specification<T>

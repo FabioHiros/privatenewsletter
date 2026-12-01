@@ -1,0 +1,39 @@
+@page "/subscribers"
+@model Newsletter.Features.Telegram.Slices.ListSubscribers.ListSubscribersModel
+@{
+    ViewData["Title"] = "Subscribers";
+}
+
+<header class="page-header">
+    <h1>Telegram subscribers</h1>
+    <a class="button" href="/subscribers/new">Add subscriber</a>
+</header>
+
+@if (!Model.Overview.BotEnabled)
+{
+    <p class="notice warn">The bot is off. Set <code>Telegram:BotToken</code> to turn it on.</p>
+}
+
+@if (Model.Overview.Subscribers.Count == 0)
+{
+    <p class="muted">Nobody receives digests on Telegram yet.</p>
+}
+else
+{
+    <table>
+        <thead><tr><th>Name</th><th>Chat id</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var subscriber in Model.Overview.Subscribers)
+        {
+            <tr>
+                <td>@subscriber.Name</td>
+                <td><code>@subscriber.ChatId</code></td>
+                <td class="row-actions">
+                    <a href="/subscribers/@subscriber.Id/edit">Edit</a>
+                    <a href="/subscribers/@subscriber.Id/delete">Remove</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

@@ -1,0 +1,143 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{json,xml,csproj,props,targets,slnx,yml,yaml}]
+indent_size = 2
+
+[*.cs]
+
+# ---------------------------------------------------------------------------
+# Dune analyzers (tools/Newsletter.Analyzers). These are the house rules.
+# ---------------------------------------------------------------------------
+dotnet_diagnostic.DUNE001.severity = error
+dotnet_diagnostic.DUNE002.severity = error
+dotnet_diagnostic.DUNE003.severity = error
+dotnet_diagnostic.DUNE004.severity = error
+dotnet_diagnostic.DUNE005.severity = error
+dotnet_diagnostic.DUNE006.severity = error
+dotnet_diagnostic.DUNE007.severity = error
+dotnet_diagnostic.DUNE008.severity = error
+dotnet_diagnostic.DUNE009.severity = error
+dotnet_diagnostic.RS0030.severity = error
+
+# ---------------------------------------------------------------------------
+# Code style enforced at build time
+# ---------------------------------------------------------------------------
+csharp_style_namespace_declarations = file_scoped:error
+dotnet_diagnostic.IDE0161.severity = error
+
+csharp_prefer_braces = true:error
+dotnet_diagnostic.IDE0011.severity = error
+
+dotnet_diagnostic.IDE0005.severity = error
+dotnet_sort_system_directives_first = true
+dotnet_separate_import_directive_groups = false
+
+csharp_style_var_for_built_in_types = true:error
+csharp_style_var_when_type_is_apparent = true:error
+csharp_style_var_elsewhere = true:error
+dotnet_diagnostic.IDE0007.severity = error
+dotnet_diagnostic.IDE0008.severity = error
+
+dotnet_style_readonly_field = true:error
+dotnet_diagnostic.IDE0044.severity = error
+
+dotnet_diagnostic.IDE0051.severity = error
+dotnet_diagnostic.IDE0052.severity = error
+dotnet_diagnostic.IDE0059.severity = error
+dotnet_diagnostic.IDE0060.severity = error
+
+csharp_style_unused_value_discard_variable_preference = true:error
+
+dotnet_style_require_accessibility_modifiers = for_non_interface_members:error
+dotnet_diagnostic.IDE0040.severity = error
+
+csharp_style_expression_bodied_methods = when_on_single_line:silent
+csharp_style_prefer_primary_constructors = true:suggestion
+
+dotnet_naming_rule.private_fields_underscore.symbols = private_fields
+dotnet_naming_rule.private_fields_underscore.style = underscore_camel
+dotnet_naming_rule.private_fields_underscore.severity = error
+dotnet_naming_symbols.private_fields.applicable_kinds = field
+dotnet_naming_symbols.private_fields.applicable_accessibilities = private
+dotnet_naming_symbols.private_fields.required_modifiers =
+dotnet_naming_style.underscore_camel.capitalization = camel_case
+dotnet_naming_style.underscore_camel.required_prefix = _
+
+dotnet_naming_rule.interfaces_start_with_i.symbols = interfaces
+dotnet_naming_rule.interfaces_start_with_i.style = prefix_i
+dotnet_naming_rule.interfaces_start_with_i.severity = error
+dotnet_naming_symbols.interfaces.applicable_kinds = interface
+dotnet_naming_style.prefix_i.required_prefix = I
+dotnet_naming_style.prefix_i.capitalization = pascal_case
+
+dotnet_naming_rule.async_methods_end_in_async.symbols = async_methods
+dotnet_naming_rule.async_methods_end_in_async.style = end_in_async
+dotnet_naming_rule.async_methods_end_in_async.severity = error
+dotnet_naming_symbols.async_methods.applicable_kinds = method
+dotnet_naming_symbols.async_methods.required_modifiers = async
+dotnet_naming_style.end_in_async.required_suffix = Async
+dotnet_naming_style.end_in_async.capitalization = pascal_case
+
+# ---------------------------------------------------------------------------
+# Quality rules raised above the "recommended" baseline
+# ---------------------------------------------------------------------------
+dotnet_diagnostic.CA1852.severity = error
+dotnet_diagnostic.CA1848.severity = error
+dotnet_diagnostic.CA2016.severity = error
+dotnet_diagnostic.CA1849.severity = error
+dotnet_diagnostic.CA2000.severity = error
+
+# ---------------------------------------------------------------------------
+# Trellis exceptions. Every line here is an architecture decision; change it
+# in a PR of its own, with the reason written next to it.
+# ---------------------------------------------------------------------------
+
+# Internal types are created by the DI container, which the analyzer cannot see.
+dotnet_diagnostic.CA1812.severity = none
+
+# Application code awaits on the ASP.NET Core / generic host context; there is
+# no UI SynchronizationContext to protect.
+dotnet_diagnostic.CA2007.severity = none
+
+# Nullable reference types already guard every public parameter.
+dotnet_diagnostic.CA1062.severity = none
+
+# The app ships in a single culture-neutral build; logs and prompts are not localized.
+dotnet_diagnostic.CA1303.severity = none
+
+# The codebase is C#-only; Visual Basic keyword collisions (Error, Next) do not apply.
+dotnet_diagnostic.CA1716.severity = none
+
+# Contracts use plain string URLs that are validated by FluentValidation.
+dotnet_diagnostic.CA1054.severity = none
+dotnet_diagnostic.CA1056.severity = none
+
+[src/Newsletter.Ai/Providers/OpenAiCompatible/*.cs]
+# The SDK marks reasoning_effort as experimental, but NVIDIA's reasoning models need it to stop
+# spending the whole output budget on hidden thinking. Contained to the one adapter that talks to the SDK.
+dotnet_diagnostic.OPENAI001.severity = none
+
+[src/Newsletter.Features.*/Storage/*.cs]
+# Specifications are expression trees that EF translates to SQL, where .NET cultures do not exist.
+# The culture and StringComparison overloads these rules ask for cannot be translated, so plain
+# ToLower()/Contains() is the only portable way to match text case-insensitively in a query.
+dotnet_diagnostic.CA1304.severity = none
+dotnet_diagnostic.CA1311.severity = none
+dotnet_diagnostic.CA1862.severity = none
+
+[**/Migrations/*.cs]
+generated_code = true
+
+[tests/**.cs]
+# xUnit test method names use underscores to read like sentences.
+dotnet_diagnostic.CA1707.severity = none
+# Test classes are discovered by reflection and must stay public.
+dotnet_diagnostic.CA1515.severity = none

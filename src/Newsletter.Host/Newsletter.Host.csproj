@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <UserSecretsId>newsletter-dune-host</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.Extensions.DependencyModel" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Newsletter.Kernel/Newsletter.Kernel.csproj" />
+    <ProjectReference Include="../Newsletter.Ai/Newsletter.Ai.csproj" />
+    <ProjectReference Include="../Newsletter.Persistence/Newsletter.Persistence.csproj" />
+    <ProjectReference Include="../Newsletter.Persistence.Postgres/Newsletter.Persistence.Postgres.csproj" />
+    <ProjectReference Include="../Newsletter.Persistence.Sqlite/Newsletter.Persistence.Sqlite.csproj" />
+    <ProjectReference Include="../Newsletter.Features.Access/Newsletter.Features.Access.csproj" />
+    <ProjectReference Include="../Newsletter.Features.Sources/Newsletter.Features.Sources.csproj" />
+    <ProjectReference Include="../Newsletter.Features.Articles/Newsletter.Features.Articles.csproj" />
+    <ProjectReference Include="../Newsletter.Features.Assistant/Newsletter.Features.Assistant.csproj" />
+    <ProjectReference Include="../Newsletter.Features.Summaries/Newsletter.Features.Summaries.csproj" />
+    <ProjectReference Include="../Newsletter.Features.Digests/Newsletter.Features.Digests.csproj" />
+    <ProjectReference Include="../Newsletter.Features.Editions/Newsletter.Features.Editions.csproj" />
+    <ProjectReference Include="../Newsletter.Features.Telegram/Newsletter.Features.Telegram.csproj" />
+  </ItemGroup>
+
+</Project>

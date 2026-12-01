@@ -1,0 +1,35 @@
+@page "/sources"
+@model Newsletter.Features.Sources.Slices.ListSources.ListSourcesModel
+@{
+    ViewData["Title"] = "Sources";
+}
+
+<header class="page-header">
+    <h1>Sources</h1>
+    <a class="button" href="/sources/new">Add source</a>
+</header>
+
+@if (Model.Sources.Count == 0)
+{
+    <p class="muted">No sources yet. Add an RSS or Atom feed to start.</p>
+}
+else
+{
+    <table>
+        <thead><tr><th>Name</th><th>Feed</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var source in Model.Sources)
+        {
+            <tr>
+                <td>@source.Name</td>
+                <td class="truncate"><a href="@source.FeedUrl" rel="noreferrer">@source.FeedUrl</a></td>
+                <td>@(source.IsEnabled ? "Active" : "Paused")</td>
+                <td class="row-actions">
+                    <a href="/sources/@source.Id/edit">Edit</a>
+                    <a href="/sources/@source.Id/delete">Delete</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

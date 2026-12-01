@@ -1,0 +1,15 @@
+@page "/subscribers/{id:guid}/edit"
+@model Newsletter.Features.Telegram.Slices.UpdateSubscriber.UpdateSubscriberModel
+@{
+    ViewData["Title"] = "Edit subscriber";
+}
+
+<h1>Edit subscriber</h1>
+<form method="post" class="stack">
+    <div asp-validation-summary="All" class="errors"></div>
+    <label>Name <input asp-for="Form.Name" required /></label>
+    <div class="actions">
+        <button type="submit">Save</button>
+        <a href="/subscribers">Cancel</a>
+    </div>
+</form>

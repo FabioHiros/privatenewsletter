@@ -1,0 +1,9 @@
+@page "/error"
+@using Microsoft.AspNetCore.Authorization
+@attribute [AllowAnonymous]
+@{
+    ViewData["Title"] = "Something went wrong";
+}
+
+<h1>Something went wrong</h1>
+<p class="muted">The error was logged. Try again in a moment.</p>

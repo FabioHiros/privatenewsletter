@@ -1,0 +1,25 @@
+@page "/articles"
+@model Newsletter.Features.Articles.Slices.ListArticles.ListArticlesModel
+@{
+    ViewData["Title"] = "Articles";
+}
+
+<h1>Articles</h1>
+<p class="muted">Everything fetched in the last three days, newest first.</p>
+
+@if (Model.Articles.Count == 0)
+{
+    <p class="muted">Nothing fetched yet. Run an edition to pull the feeds.</p>
+}
+else
+{
+    <ul class="article-list">
+    @foreach (var article in Model.Articles)
+    {
+        <li>
+            <a href="@article.Url" rel="noreferrer" target="_blank">@article.Title</a>
+            <span class="meta">@article.SourceName · @article.PublishedAt.ToString("dd MMM HH:mm")</span>
+        </li>
+    }
+    </ul>
+}

@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <Import Project="$(DuneRoot)build/Dune.Feature.props" />
+
+  <ItemGroup>
+    <PackageReference Include="Telegram.Bot" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Newsletter.Features.Assistant/Newsletter.Features.Assistant.csproj" />
+    <ProjectReference Include="../Newsletter.Features.Sources/Newsletter.Features.Sources.csproj" />
+    <ProjectReference Include="../Newsletter.Features.Digests/Newsletter.Features.Digests.csproj" />
+    <ProjectReference Include="../Newsletter.Features.Editions/Newsletter.Features.Editions.csproj" />
+  </ItemGroup>
+
+</Project>

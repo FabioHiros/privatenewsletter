@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <Import Project="$(DuneRoot)build/Dune.Feature.props" />
+
+  <ItemGroup>
+    <ProjectReference Include="../Newsletter.Features.Articles/Newsletter.Features.Articles.csproj" />
+    <ProjectReference Include="../Newsletter.Features.Summaries/Newsletter.Features.Summaries.csproj" />
+    <ProjectReference Include="../Newsletter.Features.Digests/Newsletter.Features.Digests.csproj" />
+  </ItemGroup>
+
+</Project>

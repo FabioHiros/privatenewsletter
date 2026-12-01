@@ -1,0 +1,21 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - run: dotnet restore Newsletter.slnx
+      - run: dotnet build Newsletter.slnx --no-restore --configuration Release
+      - run: dotnet test Newsletter.slnx --no-build --configuration Release
+      - run: dotnet tool restore
+      - run: dotnet ef migrations has-pending-model-changes --project src/Newsletter.Persistence.Sqlite --startup-project src/Newsletter.Host --configuration Release --no-build -- --Database:Provider=Sqlite
+      - run: dotnet ef migrations has-pending-model-changes --project src/Newsletter.Persistence.Postgres --startup-project src/Newsletter.Host --configuration Release --no-build -- --Database:Provider=Postgres --ConnectionStrings:Newsletter=Host=localhost

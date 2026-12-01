@@ -1,0 +1,20 @@
+@page "/digests/archive"
+@model Newsletter.Features.Digests.Slices.ListDigests.ListDigestsModel
+@{
+    ViewData["Title"] = "Archive";
+}
+
+<h1>Archive</h1>
+@if (Model.Digests.Count == 0)
+{
+    <p class="muted">No digests yet.</p>
+}
+else
+{
+    <ul class="article-list">
+    @foreach (var digest in Model.Digests)
+    {
+        <li><a href="/digests/@digest.Id">@digest.Title</a> <span class="meta">@digest.ItemCount stories</span></li>
+    }
+    </ul>
+}

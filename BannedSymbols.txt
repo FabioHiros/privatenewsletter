@@ -1,0 +1,18 @@
+P:System.DateTime.Now;Inject TimeProvider and call GetUtcNow() so time is testable
+P:System.DateTime.UtcNow;Inject TimeProvider and call GetUtcNow() so time is testable
+P:System.DateTime.Today;Inject TimeProvider and call GetUtcNow() so time is testable
+P:System.DateTimeOffset.Now;Inject TimeProvider and call GetUtcNow() so time is testable
+P:System.DateTimeOffset.UtcNow;Inject TimeProvider and call GetUtcNow() so time is testable
+M:System.Net.Http.HttpClient.#ctor;Inject IHttpClientFactory or a typed client registered in the feature module
+M:System.Net.Http.HttpClient.#ctor(System.Net.Http.HttpMessageHandler);Inject IHttpClientFactory or a typed client registered in the feature module
+P:System.Threading.Tasks.Task`1.Result;Await the task instead of blocking on it
+M:System.Threading.Tasks.Task.Wait;Await the task instead of blocking on it
+M:System.Threading.Thread.Sleep(System.Int32);Await Task.Delay(delay, timeProvider, cancellationToken)
+M:System.Threading.Thread.Sleep(System.TimeSpan);Await Task.Delay(delay, timeProvider, cancellationToken)
+M:System.Threading.Tasks.Task.Delay(System.Int32);Use Task.Delay(delay, timeProvider, cancellationToken) so delays are testable
+M:System.Threading.Tasks.Task.Delay(System.TimeSpan);Use Task.Delay(delay, timeProvider, cancellationToken) so delays are testable
+M:System.Threading.Tasks.Task.Delay(System.TimeSpan,System.Threading.CancellationToken);Use Task.Delay(delay, timeProvider, cancellationToken) so delays are testable
+M:System.Console.WriteLine(System.String);Inject ILogger<T> and use a [LoggerMessage] method
+M:System.Console.WriteLine(System.Object);Inject ILogger<T> and use a [LoggerMessage] method
+M:System.Environment.GetEnvironmentVariable(System.String);Bind settings through IOptions<T> in the feature module
+M:System.Guid.NewGuid;Use Guid.CreateVersion7() so identifiers sort by creation time

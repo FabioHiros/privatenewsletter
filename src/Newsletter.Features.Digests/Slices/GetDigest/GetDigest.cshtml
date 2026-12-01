@@ -1,0 +1,37 @@
+@page "/digests/{id:guid?}"
+@model Newsletter.Features.Digests.Slices.GetDigest.GetDigestModel
+@{
+    ViewData["Title"] = Model.Digest?.Title ?? "Latest digest";
+}
+
+@if (Model.Digest is null)
+{
+    <h1>No digest yet</h1>
+    <p class="muted">Once an edition runs, the digest shows up here. <a href="/editions">Run one now</a>.</p>
+}
+else
+{
+    <article class="digest">
+        <header class="page-header">
+            <h1>@Model.Digest.Title</h1>
+            <a href="/digests/archive">Archive</a>
+        </header>
+        @if (!string.IsNullOrWhiteSpace(Model.Digest.Overview))
+        {
+            <p class="overview">@Model.Digest.Overview</p>
+        }
+        @foreach (var group in Model.Digest.Items.GroupBy(item => item.SourceName))
+        {
+            <section>
+                <h2>@group.Key</h2>
+                @foreach (var item in group)
+                {
+                    <div class="card">
+                        <h3><a href="@item.Url" rel="noreferrer" target="_blank">@item.Title</a></h3>
+                        <p>@item.Summary</p>
+                    </div>
+                }
+            </section>
+        }
+    </article>
+}
