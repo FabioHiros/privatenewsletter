@@ -18,7 +18,7 @@ internal sealed class SourceIngestor(
     IOptions<ArticlesOptions> options,
     TimeProvider time)
 {
-    public async Task<Result<IngestionCount>> IngestAsync(SourceDto source, CancellationToken cancellationToken)
+    public async Task<Result<IngestionCount>> IngestAsync(SourceDto source, ISet<string> claimedUrls, CancellationToken cancellationToken)
     {
         var feed = await feeds.ReadAsync(source.FeedUrl, cancellationToken);
         if (feed.IsFailure)
@@ -34,7 +34,7 @@ internal sealed class SourceIngestor(
             .ToList();
         var known = await articles.ListAsync(new ArticlesWithUrls(recent.Select(item => item.Url).ToList()), cancellationToken);
         var knownUrls = known.Select(article => article.Url).ToHashSet(StringComparer.Ordinal);
-        var unseen = recent.Where(item => !knownUrls.Contains(item.Url)).ToList();
+        var unseen = recent.Where(item => !knownUrls.Contains(item.Url) && !claimedUrls.Contains(item.Url)).ToList();
         var skipped = unseen.Count(promotions.IsPromotion);
         var candidates = unseen
             .Where(item => !promotions.IsPromotion(item))
@@ -47,6 +47,7 @@ internal sealed class SourceIngestor(
         {
             var content = await ContentOf(item, cancellationToken);
             articles.Add(Article.Create(source.Id, source.Name, item.Title, item.Url, content, item.PublishedAt ?? now, now));
+            claimedUrls.Add(item.Url);
             added++;
         }
 

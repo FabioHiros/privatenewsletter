@@ -30,6 +30,20 @@ public sealed class ArticleIngestionTests : IAsyncLifetime
         Assert.Equal(2, second.ArticlesAdded);
     }
 
+    [Fact]
+    public async Task A_story_listed_by_two_sources_is_stored_once()
+    {
+        await _host.SendAsync(new CreateSourceCommand("World", "https://example.com/world.xml"));
+        await _host.SendAsync(new CreateSourceCommand("Technology", "https://example.com/technology.xml"));
+        _host.Feed.Items.Add(Item("Shared story", hoursAgo: 1));
+        _host.Feed.Items.Add(Item("Another shared story", hoursAgo: 2));
+
+        var report = await _host.SendAsync(new FetchArticlesCommand());
+
+        Assert.True(report.IsSuccess);
+        Assert.Equal(2, report.Value.ArticlesAdded);
+    }
+
     private static FeedItem Item(string title, int hoursAgo) =>
         new(title, $"https://example.com/{Uri.EscapeDataString(title)}", $"{title} text", FeatureTestHost.Start.AddHours(-hoursAgo), []);
 }

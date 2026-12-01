@@ -16,7 +16,7 @@ internal static class StorySelectionPrompt
             .Instruct($"When several candidates cover the same story, pick only the best one. Pick at most {maxPerSource} stories from the same source.")
             .Instruct("Reply with the chosen numbers only, separated by commas, for example: 4, 12, 1")
             .WithSection("Candidates", numbered)
-            .WithMaxOutputTokens(400)
+            .WithMaxOutputTokens(2000)
             .WithTemperature(0.1f)
             .Build();
     }

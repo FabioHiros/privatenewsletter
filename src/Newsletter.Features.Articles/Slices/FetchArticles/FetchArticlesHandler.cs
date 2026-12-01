@@ -18,9 +18,10 @@ internal sealed class FetchArticlesHandler(ISender sender, SourceIngestor ingest
         var added = 0;
         var skipped = 0;
         var failures = new List<string>();
+        var claimedUrls = new HashSet<string>(StringComparer.Ordinal);
         foreach (var source in sources.Value)
         {
-            var ingested = await ingestor.IngestAsync(source, cancellationToken);
+            var ingested = await ingestor.IngestAsync(source, claimedUrls, cancellationToken);
             if (ingested.IsSuccess)
             {
                 added += ingested.Value.Added;
