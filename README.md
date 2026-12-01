@@ -66,7 +66,7 @@ Everything lives in `src/Newsletter.Host/appsettings.json`; override it with use
 | `Editorial` | Summary language and the time zone used for titles and the schedule |
 | `Ai` | Default profile (`Provider`), per-job overrides (`Purposes:Summaries`, `Purposes:Assistant`) and the profiles. A profile can inherit another with `BasedOn` (so the API key is set once) and set `ReasoningEffort` (`none` stops reasoning models from spending the output budget thinking). Reloads live |
 | `Sources:Defaults` | Feeds seeded on first run (manage them later on the **Sources** page) |
-| `Editions` | Schedule (`Times`, e.g. `07:00` and `19:00`) |
+| `Editions` | Schedule (`Times`, e.g. `09:00` and `19:00`, in the `Editorial:TimeZone`) |
 | `Articles`, `Summaries`, `Digests` | Limits: items per feed, words per summary, items per digest |
 | `Telegram` | Bot token and `MaxConcurrentMessages` (how many messages are answered at once) |
 | `Assistant` | Conversation memory (`HistoryTurns`, `HistoryHours`), tool rounds per question and reply length |
