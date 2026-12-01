@@ -7,7 +7,12 @@
 @if (Model.Digest is null)
 {
     <h1>No digest yet</h1>
-    <p class="muted">Once an edition runs, the digest shows up here. <a href="/editions">Run one now</a>.</p>
+    <p class="muted">Once an edition runs, the digest shows up here.
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a href="/editions">Run one now</a>
+        }
+    </p>
 }
 else
 {

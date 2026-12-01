@@ -1,6 +1,7 @@
 using System.Globalization;
 using Newsletter.Features.Editions.Contracts;
 using Newsletter.Features.Telegram.Bot;
+using Newsletter.Features.Telegram.Domain;
 using Newsletter.Kernel.Messaging;
 
 namespace Newsletter.Features.Telegram.Commands;
@@ -11,7 +12,7 @@ internal sealed class StatusBotCommand(ISender sender) : IBotCommand
 
     public string Description => "Show the next scheduled edition and the last result";
 
-    public bool AllowsStrangers => false;
+    public ChatAccess RequiredAccess => ChatAccess.Subscriber;
 
     public async Task<string> ExecuteAsync(BotRequest request, CancellationToken cancellationToken)
     {

@@ -16,6 +16,7 @@ internal sealed class UpdateSubscriberHandler(IRepository<Subscriber> subscriber
         }
 
         subscriber.Rename(request.Name);
+        subscriber.ChangeTrust(request.IsTrusted);
         return Unit.Value;
     }
 }

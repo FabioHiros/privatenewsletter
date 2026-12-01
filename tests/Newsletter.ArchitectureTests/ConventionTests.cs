@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Newsletter.Ai.Abstractions;
 using Newsletter.Kernel.Messaging;
@@ -9,6 +10,7 @@ namespace Newsletter.ArchitectureTests;
 
 public sealed class ConventionTests
 {
+    private static readonly string[] PublicPages = ["GetDigestModel", "ListDigestsModel", "SignInModel", "HashPasswordModel"];
     private static readonly string[] ContractSuffixes = ["Command", "Query", "Dto", "Event"];
     private static readonly string[] JunkDrawers = ["Common", "Shared", "Helper", "Helpers", "Util", "Utils", "Utilities", "Misc", "Manager", "Managers"];
 
@@ -133,6 +135,17 @@ public sealed class ConventionTests
             .Select(type => type.FullName);
 
         Assert.Empty(offenders);
+    }
+
+    [Fact]
+    public void Only_the_listed_pages_are_open_without_signing_in()
+    {
+        var anonymous = Solution.FeatureTypes
+            .Where(type => type.IsSubclassOf(typeof(PageModel)) && type.IsDefined(typeof(AllowAnonymousAttribute), inherit: true))
+            .Select(type => type.Name)
+            .Order(StringComparer.Ordinal);
+
+        Assert.Equal(PublicPages.Order(StringComparer.Ordinal), anonymous);
     }
 
     [Fact]

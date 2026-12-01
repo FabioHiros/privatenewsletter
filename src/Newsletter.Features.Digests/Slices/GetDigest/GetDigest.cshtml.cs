@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Newsletter.Features.Digests.Contracts;
 using Newsletter.Kernel.Messaging;
@@ -5,6 +6,7 @@ using Newsletter.Kernel.Web;
 
 namespace Newsletter.Features.Digests.Slices.GetDigest;
 
+[AllowAnonymous]
 public sealed class GetDigestModel(ISender sender) : FeaturePageModel
 {
     [BindProperty(SupportsGet = true)]

@@ -1,3 +1,5 @@
+using Newsletter.Features.Telegram.Domain;
+
 namespace Newsletter.Features.Telegram.Bot;
 
 internal interface IBotCommand
@@ -6,7 +8,7 @@ internal interface IBotCommand
 
     string Description { get; }
 
-    bool AllowsStrangers { get; }
+    ChatAccess RequiredAccess { get; }
 
     Task<string> ExecuteAsync(BotRequest request, CancellationToken cancellationToken);
 }

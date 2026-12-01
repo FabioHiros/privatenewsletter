@@ -21,6 +21,6 @@ app.UseAuthorization();
 
 app.MapRazorPages();
 app.MapHealthChecks("/health").AllowAnonymous();
-app.MapGet("/", () => Results.Redirect("/digests"));
+app.MapGet("/", () => Results.Redirect("/digests")).AllowAnonymous();
 
 await app.RunAsync();

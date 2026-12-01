@@ -41,14 +41,20 @@ The default model is `meta/llama-3.3-70b-instruct`; change `Ai:Profiles:nvidia:M
 
 ### 3. Telegram
 
-Create a bot with [@BotFather](https://t.me/BotFather) and set `Telegram:BotToken`. Each person sends `/start` to the bot,
-which replies with their chat id; add them on the **Telegram** page. Commands: `/latest`, `/run`, `/status`, `/sources`,
-`/new`.
+Create a bot with [@BotFather](https://t.me/BotFather) and set `Telegram:BotToken`. The bot has three levels:
 
-Subscribers can also just write to the bot. An assistant answers using tools over the app itself: it searches and reads
+| Who | How they get there | What they can do |
+|---|---|---|
+| Anyone | — | `/start`, `/latest`, `/subscribe` |
+| Subscriber | sends `/subscribe` | receives every digest; `/sources`, `/status`, `/unsubscribe` |
+| Trusted | you tick **Can chat with the assistant** on the **Telegram** page | `/run`, `/new`, and chatting with the assistant |
+
+Trusted chats can just write to the bot. An assistant answers using tools over the app itself: it searches and reads
 saved articles, shows the latest digest, previews or follows a new website ("follow theguardian.com" finds the site's
 RSS/Atom feed and adds it), removes sources and starts an edition. Reply to a digest message to ask about a story in it.
 It remembers the last few exchanges per chat; `/new` starts over. The AI model must support tool calling.
+
+On the website, the digest and its archive are public; everything else needs a login.
 
 ### Configuration
 
@@ -114,6 +120,10 @@ is just a profile:
   }
 }
 ```
+
+A profile can name a `FallbackTo` profile, used when it fails (rate limits, outages, a retired model). The defaults run
+on NVIDIA and fall back to Groq (`openai/gpt-oss-20b` for summaries, `openai/gpt-oss-120b` for the assistant); set
+`Ai:Profiles:groq:ApiKey` to enable it.
 
 A provider with a different API gets its own `IAiProviderCreator` + `IAiProvider` in `src/Newsletter.Ai/Providers/<Vendor>`
 and a new `Kind`. Nothing else changes.

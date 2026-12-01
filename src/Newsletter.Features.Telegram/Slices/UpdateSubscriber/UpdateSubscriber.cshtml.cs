@@ -24,13 +24,13 @@ public sealed class UpdateSubscriberModel(ISender sender) : FeaturePageModel
         }
 
         ChatId = result.Value.ChatId;
-        Form = new UpdateSubscriberForm { Name = result.Value.Name };
+        Form = new UpdateSubscriberForm { Name = result.Value.Name, IsTrusted = result.Value.IsTrusted };
         return Page();
     }
 
     public async Task<IActionResult> OnPostAsync(CancellationToken cancellationToken)
     {
-        var result = await sender.SendAsync(new UpdateSubscriberCommand(Id, Form.Name), cancellationToken);
+        var result = await sender.SendAsync(new UpdateSubscriberCommand(Id, Form.Name, Form.IsTrusted), cancellationToken);
         return result.IsSuccess
             ? RedirectWithNotice("/subscribers", $"Saved '{Form.Name}'.")
             : PageWith(result.Error);

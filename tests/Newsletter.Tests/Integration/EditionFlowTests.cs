@@ -2,8 +2,9 @@ using Newsletter.Features.Articles.Feeds;
 using Newsletter.Features.Digests.Contracts;
 using Newsletter.Features.Editions.Slices.RunEdition;
 using Newsletter.Features.Sources.Contracts;
+using Newsletter.Features.Telegram.Domain;
 using Newsletter.Features.Telegram.Slices.CreateSubscriber;
-using Newsletter.Features.Telegram.Slices.IsSubscribed;
+using Newsletter.Features.Telegram.Slices.GetChatAccess;
 
 namespace Newsletter.Tests.Integration;
 
@@ -53,13 +54,13 @@ public sealed class EditionFlowTests : IAsyncLifetime
     [Fact]
     public async Task Subscribers_are_unique_per_chat_and_recognised_by_the_bot()
     {
-        await _host.SendAsync(new CreateSubscriberCommand(1234, "Ana"));
+        await _host.SendAsync(new CreateSubscriberCommand(1234, "Ana", IsTrusted: true));
 
-        var duplicate = await _host.SendAsync(new CreateSubscriberCommand(1234, "Ana again"));
+        var duplicate = await _host.SendAsync(new CreateSubscriberCommand(1234, "Ana again", IsTrusted: false));
 
         Assert.Equal("Subscriber.Duplicate", duplicate.Error?.Code);
-        Assert.True((await _host.SendAsync(new IsSubscribedQuery(1234))).Value);
-        Assert.False((await _host.SendAsync(new IsSubscribedQuery(5678))).Value);
+        Assert.Equal(ChatAccess.Trusted, (await _host.SendAsync(new GetChatAccessQuery(1234))).Value);
+        Assert.Equal(ChatAccess.Stranger, (await _host.SendAsync(new GetChatAccessQuery(5678))).Value);
     }
 
     private static FeedItem Item(string title, string summary) =>

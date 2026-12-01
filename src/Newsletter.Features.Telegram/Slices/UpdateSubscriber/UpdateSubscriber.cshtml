@@ -8,6 +8,7 @@
 <form method="post" class="stack">
     <div asp-validation-summary="All" class="errors"></div>
     <label>Name <input asp-for="Form.Name" required /></label>
+    <label class="inline"><input asp-for="Form.IsTrusted" type="checkbox" /> Can chat with the assistant and start editions</label>
     <div class="actions">
         <button type="submit">Save</button>
         <a href="/subscribers">Cancel</a>

@@ -11,7 +11,7 @@ public sealed class CreateSubscriberModel(ISender sender) : FeaturePageModel
 
     public async Task<IActionResult> OnPostAsync(CancellationToken cancellationToken)
     {
-        var result = await sender.SendAsync(new CreateSubscriberCommand(Form.ChatId, Form.Name), cancellationToken);
+        var result = await sender.SendAsync(new CreateSubscriberCommand(Form.ChatId, Form.Name, Form.IsTrusted), cancellationToken);
         return result.IsSuccess
             ? RedirectWithNotice("/subscribers", $"Subscribed '{Form.Name}'.")
             : PageWith(result.Error);

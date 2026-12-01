@@ -1,6 +1,7 @@
 using System.Text;
+using Newsletter.Features.Telegram.Domain;
 using Newsletter.Features.Telegram.Formatting;
-using Newsletter.Features.Telegram.Slices.IsSubscribed;
+using Newsletter.Features.Telegram.Slices.GetChatAccess;
 using Newsletter.Kernel.Messaging;
 
 namespace Newsletter.Features.Telegram.Bot;
@@ -16,36 +17,49 @@ internal sealed class BotCommandRouter(IEnumerable<IBotCommand> commands, ISende
 
     public async Task<string> RouteAsync(BotMessage message, CancellationToken cancellationToken)
     {
+        var access = await AccessOfAsync(message.ChatId, cancellationToken);
         var (name, arguments) = Parse(message.Text);
         if (!_commands.TryGetValue(name, out var command))
         {
-            return Help();
+            return Help(access);
         }
 
-        if (!command.AllowsStrangers && !await IsSubscribedAsync(message.ChatId, cancellationToken))
+        if (access < command.RequiredAccess)
         {
-            return $"This bot is private. Ask the owner to add chat id <code>{message.ChatId}</code> as a subscriber.";
+            return Refusal(command.RequiredAccess, access, message.ChatId);
         }
 
         var request = new BotRequest(message.ChatId, message.SenderName, arguments, message.QuotedText);
         return await command.ExecuteAsync(request, cancellationToken);
     }
 
-    private async Task<bool> IsSubscribedAsync(long chatId, CancellationToken cancellationToken)
+    private static string Refusal(ChatAccess required, ChatAccess access, long chatId) => required switch
     {
-        var result = await sender.SendAsync(new IsSubscribedQuery(chatId), cancellationToken);
-        return result.IsSuccess && result.Value;
+        ChatAccess.Trusted when access == ChatAccess.Stranger =>
+            $"Chatting with the assistant is limited to people the owner approves (your chat id is <code>{chatId}</code>). Meanwhile, send /subscribe to get the digest here.",
+        ChatAccess.Trusted =>
+            $"Chatting with the assistant is limited to people the owner approves. Ask them to approve chat id <code>{chatId}</code>.",
+        _ => "Send /subscribe first to get the digest here.",
+    };
+
+    private async Task<ChatAccess> AccessOfAsync(long chatId, CancellationToken cancellationToken)
+    {
+        var result = await sender.SendAsync(new GetChatAccessQuery(chatId), cancellationToken);
+        return result.IsSuccess ? result.Value : ChatAccess.Stranger;
     }
 
-    private string Help()
+    private string Help(ChatAccess access)
     {
         var help = new StringBuilder("<b>Commands</b>");
-        foreach (var command in _commands.Values.OrderBy(command => command.Name, StringComparer.Ordinal))
+        var available = _commands.Values
+            .Where(command => command.RequiredAccess <= access)
+            .OrderBy(command => command.Name, StringComparer.Ordinal);
+        foreach (var command in available)
         {
             help.Append("\n/").Append(command.Name).Append(" — ").Append(DigestHtml.Encode(command.Description));
         }
 
-        if (_commands.ContainsKey(ConversationCommand))
+        if (access == ChatAccess.Trusted && _commands.ContainsKey(ConversationCommand))
         {
             help.Append("\n\nOr just write to me: ask about the news, reply to a digest to ask about a story, or ask me to follow a new website.");
         }

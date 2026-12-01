@@ -15,6 +15,8 @@ services:
         value: nvidia
       - key: Ai__Profiles__nvidia__ApiKey
         sync: false
+      - key: Ai__Profiles__groq__ApiKey
+        sync: false
       - key: Telegram__BotToken
         sync: false
       - key: Access__Users__0__Name

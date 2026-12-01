@@ -21,13 +21,14 @@
 else
 {
     <table>
-        <thead><tr><th>Name</th><th>Chat id</th><th></th></tr></thead>
+        <thead><tr><th>Name</th><th>Chat id</th><th>Assistant</th><th></th></tr></thead>
         <tbody>
         @foreach (var subscriber in Model.Overview.Subscribers)
         {
             <tr>
                 <td>@subscriber.Name</td>
                 <td><code>@subscriber.ChatId</code></td>
+                <td>@(subscriber.IsTrusted ? "Yes" : "No")</td>
                 <td class="row-actions">
                     <a href="/subscribers/@subscriber.Id/edit">Edit</a>
                     <a href="/subscribers/@subscriber.Id/delete">Remove</a>

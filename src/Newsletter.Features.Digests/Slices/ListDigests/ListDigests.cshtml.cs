@@ -1,9 +1,11 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Newsletter.Kernel.Messaging;
 using Newsletter.Kernel.Web;
 
 namespace Newsletter.Features.Digests.Slices.ListDigests;
 
+[AllowAnonymous]
 public sealed class ListDigestsModel(ISender sender) : FeaturePageModel
 {
     private const int ArchiveSize = 60;

@@ -1,5 +1,6 @@
 using Newsletter.Features.Digests.Contracts;
 using Newsletter.Features.Telegram.Bot;
+using Newsletter.Features.Telegram.Domain;
 using Newsletter.Features.Telegram.Formatting;
 using Newsletter.Kernel.Messaging;
 
@@ -11,7 +12,7 @@ internal sealed class LatestBotCommand(ISender sender) : IBotCommand
 
     public string Description => "Send the most recent digest";
 
-    public bool AllowsStrangers => false;
+    public ChatAccess RequiredAccess => ChatAccess.Stranger;
 
     public async Task<string> ExecuteAsync(BotRequest request, CancellationToken cancellationToken)
     {

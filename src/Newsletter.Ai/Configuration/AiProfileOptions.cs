@@ -18,6 +18,8 @@ internal sealed class AiProfileOptions
 
     public string? ReasoningEffort { get; set; }
 
+    public string? FallbackTo { get; set; }
+
     public AiProfileOptions InheritFrom(AiProfileOptions parent) => new()
     {
         BasedOn = parent.BasedOn,
@@ -27,5 +29,6 @@ internal sealed class AiProfileOptions
         Model = string.IsNullOrWhiteSpace(Model) ? parent.Model : Model,
         RequestsPerMinute = RequestsPerMinute ?? parent.RequestsPerMinute,
         ReasoningEffort = string.IsNullOrWhiteSpace(ReasoningEffort) ? parent.ReasoningEffort : ReasoningEffort,
+        FallbackTo = string.IsNullOrWhiteSpace(FallbackTo) ? parent.FallbackTo : FallbackTo,
     };
 }

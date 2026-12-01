@@ -1,5 +1,6 @@
 using Newsletter.Features.Sources.Contracts;
 using Newsletter.Features.Telegram.Bot;
+using Newsletter.Features.Telegram.Domain;
 using Newsletter.Features.Telegram.Formatting;
 using Newsletter.Kernel.Messaging;
 
@@ -11,7 +12,7 @@ internal sealed class SourcesBotCommand(ISender sender) : IBotCommand
 
     public string Description => "List the news sources being followed";
 
-    public bool AllowsStrangers => false;
+    public ChatAccess RequiredAccess => ChatAccess.Subscriber;
 
     public async Task<string> ExecuteAsync(BotRequest request, CancellationToken cancellationToken)
     {

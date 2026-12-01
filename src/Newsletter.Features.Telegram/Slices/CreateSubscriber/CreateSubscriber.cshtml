@@ -5,11 +5,12 @@
 }
 
 <h1>Add Telegram subscriber</h1>
-<p class="muted">Ask your friend to send <code>/start</code> to the bot. It replies with their chat id.</p>
+<p class="muted">Anyone can join by sending <code>/subscribe</code> to the bot. Add someone here to choose their name or let them use the assistant; <code>/start</code> shows their chat id.</p>
 <form method="post" class="stack">
     <div asp-validation-summary="All" class="errors"></div>
     <label>Name <input asp-for="Form.Name" required /></label>
     <label>Chat id <input asp-for="Form.ChatId" type="number" required /></label>
+    <label class="inline"><input asp-for="Form.IsTrusted" type="checkbox" /> Can chat with the assistant and start editions</label>
     <div class="actions">
         <button type="submit">Add subscriber</button>
         <a href="/subscribers">Cancel</a>

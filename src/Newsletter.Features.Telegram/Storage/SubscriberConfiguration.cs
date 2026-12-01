@@ -11,6 +11,8 @@ internal sealed class SubscriberConfiguration : IEntityTypeConfiguration<Subscri
         builder.ToTable("TelegramSubscribers");
         builder.HasKey(subscriber => subscriber.Id);
         builder.Property(subscriber => subscriber.Name).HasMaxLength(SubscriberRules.NameMaxLength).IsRequired();
+        builder.Property(subscriber => subscriber.IsTrusted).HasDefaultValue(false);
+        builder.Ignore(subscriber => subscriber.Access);
         builder.HasIndex(subscriber => subscriber.ChatId).IsUnique();
     }
 }

@@ -31,6 +31,29 @@ internal sealed class AiProviderFactory(IEnumerable<IAiProviderCreator> creators
         return new ThrottledAiProvider(provider, profile.RequestsPerMinute ?? AiProfileOptions.DefaultRequestsPerMinute, time);
     }
 
+    public static Result<string?> FallbackOf(string profileName, AiOptions options)
+    {
+        var visited = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { profileName };
+        var resolved = Resolve(profileName, options);
+        var first = resolved.IsSuccess ? resolved.Value.FallbackTo : null;
+
+        for (var next = first; !string.IsNullOrWhiteSpace(next); next = resolved.Value.FallbackTo)
+        {
+            if (!visited.Add(next))
+            {
+                return Error.Failure("Ai.BrokenProfile", $"The fallbacks of AI profile '{profileName}' loop back to '{next}'.");
+            }
+
+            resolved = Resolve(next, options);
+            if (resolved.IsFailure)
+            {
+                return resolved.Error;
+            }
+        }
+
+        return string.IsNullOrWhiteSpace(first) ? null : first;
+    }
+
     private static Result<AiProfileOptions> Resolve(string profileName, AiOptions options)
     {
         if (!options.Profiles.TryGetValue(profileName, out var profile))

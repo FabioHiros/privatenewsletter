@@ -15,7 +15,7 @@ internal sealed class CreateSubscriberHandler(IRepository<Subscriber> subscriber
             return Error.Conflict("Subscriber.Duplicate", $"Chat {request.ChatId} is already subscribed.");
         }
 
-        var subscriber = Subscriber.Create(request.ChatId, request.Name, time.GetUtcNow());
+        var subscriber = Subscriber.Create(request.ChatId, request.Name, request.IsTrusted, time.GetUtcNow());
         subscribers.Add(subscriber);
         return subscriber.Id;
     }

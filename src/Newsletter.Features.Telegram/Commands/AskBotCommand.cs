@@ -1,5 +1,6 @@
 using Newsletter.Features.Assistant.Contracts;
 using Newsletter.Features.Telegram.Bot;
+using Newsletter.Features.Telegram.Domain;
 using Newsletter.Features.Telegram.Formatting;
 using Newsletter.Kernel.Messaging;
 
@@ -11,7 +12,7 @@ internal sealed class AskBotCommand(ISender sender) : IBotCommand
 
     public string Description => "Ask the assistant anything (you can also just write without a command)";
 
-    public bool AllowsStrangers => false;
+    public ChatAccess RequiredAccess => ChatAccess.Trusted;
 
     public async Task<string> ExecuteAsync(BotRequest request, CancellationToken cancellationToken)
     {
