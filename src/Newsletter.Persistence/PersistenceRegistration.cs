@@ -9,6 +9,11 @@ public static class PersistenceRegistration
 {
     public static IServiceCollection AddPersistence(this IServiceCollection services, PersistenceOptions options)
     {
+        if (ConnectionStringCheck.Problem(options) is { } problem)
+        {
+            throw new InvalidOperationException(problem);
+        }
+
         services.AddSingleton(options);
         services.AddDbContext<NewsletterDbContext>(builder => Configure(builder, options));
         services.AddScoped(typeof(IRepository<>), typeof(EfRepository<>));
