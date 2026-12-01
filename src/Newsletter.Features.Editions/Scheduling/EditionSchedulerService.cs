@@ -1,6 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
+using Newsletter.Features.Digests.Contracts;
 using Newsletter.Features.Editions.Contracts;
 using Newsletter.Features.Editions.Slices.RunEdition;
 using Newsletter.Kernel.Messaging;
@@ -18,6 +19,12 @@ internal sealed partial class EditionSchedulerService(
 {
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
+        if (await MissedEditionAsync(stoppingToken) is { } missed)
+        {
+            LogCatchingUp(logger, missed);
+            await RunOnceAsync(stoppingToken);
+        }
+
         while (!stoppingToken.IsCancellationRequested)
         {
             var next = schedule.NextAfter(time.GetUtcNow());
@@ -30,6 +37,18 @@ internal sealed partial class EditionSchedulerService(
 
             await RunOnceAsync(stoppingToken);
         }
+    }
+
+    private async Task<DateTimeOffset?> MissedEditionAsync(CancellationToken stoppingToken)
+    {
+        if (schedule.MissedSlot(time.GetUtcNow()) is not { } slot)
+        {
+            return null;
+        }
+
+        await using var scope = scopes.CreateAsyncScope();
+        var latest = await scope.ServiceProvider.GetRequiredService<ISender>().SendAsync(GetDigestQuery.Latest, stoppingToken);
+        return latest.IsSuccess && latest.Value.CreatedAt >= slot ? null : slot;
     }
 
     private async Task WaitForTurnAsync(DateTimeOffset? next, CancellationToken stoppingToken)
@@ -70,6 +89,9 @@ internal sealed partial class EditionSchedulerService(
 
     [LoggerMessage(Level = LogLevel.Information, Message = "Edition finished: {Added} new articles, {Summarized} summaries, digest {DigestId}")]
     private static partial void LogRunFinished(ILogger logger, int added, int summarized, Guid? digestId);
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "The edition scheduled for {Slot} was missed (the app was asleep or restarting); running it now")]
+    private static partial void LogCatchingUp(ILogger logger, DateTimeOffset slot);
 
     [LoggerMessage(Level = LogLevel.Error, Message = "Edition run crashed")]
     private static partial void LogRunCrashed(ILogger logger, Exception exception);

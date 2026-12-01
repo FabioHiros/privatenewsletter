@@ -46,4 +46,32 @@ public sealed class EditionScheduleTests
 
         Assert.Equal(new DateTimeOffset(2026, 11, 30, 19, 0, 0, TimeSpan.FromHours(-3)), next);
     }
+
+    [Fact]
+    public void A_slot_that_passed_while_the_app_was_down_is_reported_within_the_window()
+    {
+        var now = new DateTimeOffset(2026, 12, 1, 9, 48, 0, TimeSpan.FromHours(-3));
+
+        var missed = EditionSchedule.MissedSlot(now, SaoPaulo, Twice, TimeSpan.FromHours(3));
+
+        Assert.Equal(new DateTimeOffset(2026, 12, 1, 7, 0, 0, TimeSpan.FromHours(-3)), missed);
+    }
+
+    [Fact]
+    public void Old_slots_are_not_caught_up()
+    {
+        var now = new DateTimeOffset(2026, 12, 1, 12, 0, 0, TimeSpan.FromHours(-3));
+
+        Assert.Null(EditionSchedule.MissedSlot(now, SaoPaulo, Twice, TimeSpan.FromHours(3)));
+    }
+
+    [Fact]
+    public void Last_nights_slot_counts_just_after_midnight()
+    {
+        var now = new DateTimeOffset(2026, 12, 2, 0, 30, 0, TimeSpan.FromHours(-3));
+
+        var missed = EditionSchedule.MissedSlot(now, SaoPaulo, [new TimeOnly(22, 0)], TimeSpan.FromHours(3));
+
+        Assert.Equal(new DateTimeOffset(2026, 12, 1, 22, 0, 0, TimeSpan.FromHours(-3)), missed);
+    }
 }

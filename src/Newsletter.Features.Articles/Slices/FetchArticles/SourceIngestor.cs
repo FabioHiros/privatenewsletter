@@ -32,17 +32,18 @@ internal sealed class SourceIngestor(
             .Where(item => (item.PublishedAt ?? now) >= oldest)
             .DistinctBy(item => item.Url)
             .ToList();
-        var candidates = recent
+        var known = await articles.ListAsync(new ArticlesWithUrls(recent.Select(item => item.Url).ToList()), cancellationToken);
+        var knownUrls = known.Select(article => article.Url).ToHashSet(StringComparer.Ordinal);
+        var unseen = recent.Where(item => !knownUrls.Contains(item.Url)).ToList();
+        var skipped = unseen.Count(promotions.IsPromotion);
+        var candidates = unseen
             .Where(item => !promotions.IsPromotion(item))
+            .OrderByDescending(item => item.PublishedAt ?? now)
             .Take(options.Value.MaxPerSource)
             .ToList();
-        var skipped = recent.Count(promotions.IsPromotion);
-
-        var known = await articles.ListAsync(new ArticlesWithUrls(candidates.Select(item => item.Url).ToList()), cancellationToken);
-        var knownUrls = known.Select(article => article.Url).ToHashSet(StringComparer.Ordinal);
 
         var added = 0;
-        foreach (var item in candidates.Where(item => !knownUrls.Contains(item.Url)))
+        foreach (var item in candidates)
         {
             var content = await ContentOf(item, cancellationToken);
             articles.Add(Article.Create(source.Id, source.Name, item.Title, item.Url, content, item.PublishedAt ?? now, now));

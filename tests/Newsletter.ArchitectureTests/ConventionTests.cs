@@ -1,3 +1,4 @@
+using System.Collections;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Newsletter.Ai.Abstractions;
@@ -146,6 +147,24 @@ public sealed class ConventionTests
             .Order(StringComparer.Ordinal);
 
         Assert.Equal(PublicPages.Order(StringComparer.Ordinal), anonymous);
+    }
+
+    [Fact]
+    public void Options_classes_start_with_empty_collections()
+    {
+        var offenders = Solution.NewsletterTypes
+            .Where(type => type is { IsClass: true, IsAbstract: false } && type.Name.EndsWith("Options", StringComparison.Ordinal))
+            .Where(type => type.GetConstructor(Type.EmptyTypes) is not null)
+            .SelectMany(type =>
+            {
+                var instance = Activator.CreateInstance(type)!;
+                return type.GetProperties()
+                    .Where(property => property.PropertyType != typeof(string) && typeof(ICollection).IsAssignableFrom(property.PropertyType))
+                    .Where(property => property.GetValue(instance) is ICollection { Count: > 0 })
+                    .Select(property => $"{type.Name}.{property.Name}");
+            });
+
+        Assert.Empty(offenders);
     }
 
     [Fact]
